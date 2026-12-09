@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './styles.css';
+import Meal from './Meal';
 
 const API_URL = 'http://localhost/fitcare-api';
 
@@ -53,6 +54,7 @@ export default function App() {
   const [activeNav, setActiveNav] = useState('exercises');
   const [activeNutritionTab, setActiveNutritionTab] = useState('calories');
   const [activeMuscle, setActiveMuscle] = useState('shoulders');
+  const [showMeals, setShowMeals] = useState(false);
 
   const [gender, setGender] = useState('male');
   const [weight, setWeight] = useState('');
@@ -355,18 +357,18 @@ export default function App() {
                   {EXERCISE_VIDEOS[activeMuscle].map((ex, index) => (
                     <div key={index} className="video-card">
                       <video
-  key={ex.src}
-  src={ex.src}
-  autoPlay
-  muted
-  loop
-  playsInline
-  onLoadedData={(e) => {
-    e.target.muted = true;
-    e.target.play().catch(() => {});
-  }}
-  className="video-player"
-/>
+                        key={ex.src}
+                        src={ex.src}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        onLoadedData={(e) => {
+                          e.target.muted = true;
+                          e.target.play().catch(() => {});
+                        }}
+                        className="video-player"
+                      />
                       <div className="video-overlay">
                         <h3 className="video-title">{ex.title}</h3>
                         <p className="video-focus">{ex.focus}</p>
@@ -509,11 +511,22 @@ export default function App() {
                         </button>
                       )}
                       {saveMessage && <p className="save-msg">{saveMessage}</p>}
+
+                      <button
+                        className="btn-meal-gen"
+                        onClick={() => setShowMeals(!showMeals)}
+                      >
+                        {showMeals ? 'Hide Meal Plan ✕' : 'Generate Daily Meal Plan 🥗'}
+                      </button>
                     </div>
                   )}
                 </div>
               )}
             </div>
+
+            {activeNutritionTab === 'macros' && macrosResult && showMeals && (
+              <Meal macrosResult={macrosResult} />
+            )}
           </div>
         )}
 

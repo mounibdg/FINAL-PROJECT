@@ -50,6 +50,12 @@ const MEAL_TEMPLATES = [
                 carb : { label : 'Whole Wheat Pasta (dry)' , perGram : 0.72},
                 fat : {label : 'Mixed Nuts' , perGram : 0.55},
             },
+            {
+                name: 'Salmon & Jasmine Rice',
+                protein: { label: 'Salmon Fillet', perGram: 0.20, fatPerGram: 0.13 },
+                carb: { label: 'Jasmine Rice (raw wt)', perGram: 0.78 },
+                fat: { label: 'Olive Oil Drizzle', perGram: 1.0 },
+            },
         ],
     },
     {
@@ -78,7 +84,7 @@ export default function Meal ({macrosResult}){
     const swapMealOption = (slotIndex) => {
         setMealChoices((prev) => 
         prev.map((choice , idx) => 
-        idx == slotIndex 
+        idx === slotIndex 
     ? (choice +1) % MEAL_TEMPLATES[slotIndex].options.length : choice));
     };
 
@@ -120,5 +126,53 @@ export default function Meal ({macrosResult}){
             mealCals,
          };
     };
+
+    return (
+        <div className = "meal-plan-wrapper section-slide">
+            <h3 className = "section-heading">
+                Daily Meal Plan
+                <span className = "badge-count"> {macrosResult.targetCals} KCAL</span>
+            </h3>
+
+            <div className="meal-grid">
+                {MEAL_TEMPLATES.map((template, index) => {
+                    const scaled = buildScaledMeal (template , mealChoices[index]);
+                    return (
+                        <div key = {index} className = "meal-card">
+                            <div className = "meal-card-header">
+                                <div>
+                                    <div className = "meal-slot-tag">{scaled.slot}</div>
+                                    <div className = "meal-name">{scaled.name}</div>
+                                </div>
+                                <button className="btn-swap" onClick={() => swapMealOption(index)}>SWAP</button>
+                            </div>
+                            <ul className="meal-items">
+                                {scaled.items.map((item, i ) => (
+                                    <li key={i}>
+                                        <span>{item.label}</span>
+                                        <strong>{item.amount}</strong>
+                                    </li>
+                                ))}
+                            </ul>
+                            <div className="meal-macro-footer">
+                                <span>
+                                    <strong>{scaled.mealCals}</strong>kcal
+                                </span>
+                                <span>
+                                    P: <strong>{scaled.targetP}g</strong>
+                                </span>
+                                <span>
+                                    C: <strong>{scaled.targetC}g</strong>
+                                </span>
+                                <span>
+                                    F: <strong>{scaled.targetF}g</strong>
+                                </span>
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+    );
     
 }

@@ -29,7 +29,7 @@ const MEAL_TEMPLATES = [
                 name : 'Chicken Breast & Basmati Rice',
                 protein : {label : 'Chicken Breast (raw wt)' , perGram :0.23 , fatPerGram: 0.02},
                 carb : {label : 'Basmati Rice (raw wt)' , perGram: 0.78},
-                fat: {label : 'Extra Virgin Olive Oil' , perGram : 1.0},
+                fat: {label : 'Olive Oil' , perGram : 1.0},
             
             },
             {

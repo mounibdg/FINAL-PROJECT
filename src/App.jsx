@@ -98,6 +98,7 @@ export default function App() {
     if (m.weight_kg) setWeight(String(m.weight_kg));
     if (m.height_cm) setHeight(String(m.height_cm));
     if (m.age) setAge(String(m.age));
+    if (m.activity_level) setActivityLevel(m.activity_level);
     if (m.daily_calories) setResult(Number(m.daily_calories));
 
     if (m.protein_g) {
@@ -184,6 +185,7 @@ export default function App() {
           if (data.metrics.weight_kg) setWeight(String(data.metrics.weight_kg));
           if (data.metrics.height_cm) setHeight(String(data.metrics.height_cm));
           if (data.metrics.age) setAge(String(data.metrics.age));
+          if (data.metrics.activity_level) setActivityLevel(data.metrics.activity_level);
           if (data.metrics.daily_calories) setResult(Number(data.metrics.daily_calories));
 
           if (data.metrics.protein_g) {
@@ -212,6 +214,7 @@ export default function App() {
     setMacrosResult(null);
     setWeight('');
     setHeight('');
+    setActivityLevel('sedentary');
     setAge('');
   };
 
@@ -242,6 +245,7 @@ export default function App() {
         weight_kg: parseFloat(weight) || null, 
         height_cm: parseFloat(height) || null , 
         daily_calories : macrosResult ? macrosResult.targetCals : result,
+        activity_level: activityLevel,
         protein_g: macrosResult ? macrosResult.protein : 0,
         carbs_g: macrosResult ? macrosResult.carbs : 0,
         fat_g: macrosResult ? macrosResult.fats : 0,

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+  "yaHabibi": "powershell -Command \"Start-Process py -ArgumentList 'ml/physio_api.py'; npm run dev\"",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"

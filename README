@@ -1,0 +1,192 @@
+FITCARE - FITNESS, NUTRITION & PHYSIOTHERAPY WEB APPLICATION
+
+================================================================
+
+
+
+GitHub Repository:
+
+https://github.com/mounibdg/FINAL-PROJECT
+
+
+OVERVIEW
+
+--------
+
+FitCare is a full-stack athletic conditioning and recovery web application
+
+consisting of three integrated layers:
+
+1. Frontend (React + Vite): Interactive workout videos with comment threads,
+
+   calorie/macro calculators, meal plan generator, and a physiotherapy Q&A
+
+   search interface.
+
+2. Backend (PHP + MySQL via XAMPP): User authentication (login/register),
+
+   saving/loading user biometrics, and storing exercise comments.
+
+3. Machine Learning Microservice (Python + Flask + scikit-learn): A TF-IDF
+
+   and cosine similarity retrieval model trained on 143,650 unique English
+
+   physiotherapy Q&A records.
+
+
+
+PREREQUISITES
+
+-------------
+
+Make sure you have the following installed on your machine:
+
+- Node.js (v18 or higher recommended)
+
+- Python 3.x
+
+- XAMPP (Apache & MySQL)
+
+
+
+SETUP INSTRUCTIONS
+
+------------------
+
+1. Clone or extract the project:
+
+   Open a terminal inside the project root folder.
+
+
+
+2. Install Frontend Dependencies:
+
+   Run the following command to install React and Vite packages:
+
+     npm install
+
+
+
+3. Install Python ML Dependencies:
+
+   Run the following command to install the required Python libraries:
+
+     py -m pip install flask flask-cors scikit-learn pandas joblib
+
+
+
+4. Set up the PHP & MySQL Backend (XAMPP):
+
+   - Open the XAMPP Control Panel and start both Apache and MySQL.
+
+   - Ensure the "fitcare-api" PHP backend folder is placed inside your
+
+     XAMPP "htdocs" directory so it is accessible at:
+
+     http://localhost/fitcare-api
+
+   - Make sure the MySQL database and tables are imported in phpMyAdmin.
+
+
+
+5. Ensure the ML Model is Available:
+
+   The trained TF-IDF model bundle should be located at:
+
+     ml/models/physio_qa_model.pkl
+
+   (If you need to retrain it from the dataset ml/physio_qa.csv, run:
+
+     py ml/train_physio.py)
+
+
+
+HOW TO RUN THE PROJECT
+
+----------------------
+
+Option A - Single Command (Recommended on Windows PowerShell):
+
+  Run the custom startup script from the project root:
+
+    npm run yaHabibi
+
+
+
+  This automatically launches:
+
+  - Python Flask ML API on: http://127.0.0.1:5000
+
+  - Vite React Frontend on: http://localhost:5174 (or the port shown in terminal)
+
+
+
+Option B - Manual Startup (Two Terminals):
+
+  Terminal 1 (Flask ML API):
+
+    py ml/physio_api.py
+
+
+
+  Terminal 2 (React Frontend):
+
+    npm run dev
+
+
+
+PROJECT STRUCTURE
+
+-----------------
+
+Frontend (React + Vite):
+
+- src/App.jsx           : Main React application and navigation tabs
+
+- src/PhysioSearch.jsx  : Physiotherapy AI Q&A search component
+
+- src/Meal.jsx          : Dynamic meal plan generator component
+
+- src/styles.css        : Application styling
+
+- package.json          : Frontend dependencies and "yaHabibi" start script
+
+
+
+Backend (PHP + MySQL via XAMPP htdocs/fitcare-api/):
+
+- login.php             : Handles user login authentication
+
+- register.php          : Handles new user registration
+
+- save_metrics.php      : Saves user biometrics, calories, and macros to MySQL
+
+- save_comment.php      : Saves user comments/questions on exercise videos
+
+
+
+Machine Learning (Python + Flask):
+
+- ml/physio_api.py      : Flask REST API (/ask_physio endpoint)
+
+- ml/train_physio.py    : TF-IDF model training script
+
+- ml/models/            : Saved scikit-learn model bundle (.pkl)
+
+
+
+NOTES
+
+-----
+
+- To use Login, Sign Up, Save Metrics, and Video Comments, Apache and MySQL
+
+  must be running in XAMPP.
+
+- To use the "Ask Physio AI" search under the Physiotherapy tab, the Flask
+
+  server (ml/physio_api.py) must be running on port 5000.
+
+- Generated folders such as node_modules and .venv are excluded from the
+
+  submission archive.

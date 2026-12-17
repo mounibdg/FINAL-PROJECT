@@ -1,6 +1,7 @@
 import React, { useState, useEffect} from 'react';
 import './styles.css';
 import Meal from './Meal';
+import PhysioSearch from './PhysioSearch';
 
 const API_URL = 'http://localhost/fitcare-api';
 
@@ -400,19 +401,19 @@ export default function App() {
           className="sliding-pill-3"
           style={{
             transform:
-              activeNav === 'exercises'
+              activeNav === 'nutrition'
                 ? 'translateX(0%)'
-                : activeNav === 'nutrition'
-                ? 'translateX(100%)'
                 : activeNav === 'meals'
+                ? 'translateX(100%)'
+                : activeNav === 'exercises'
                 ? 'translateX(200%)'
                 : activeNav === 'physiotherapy'
                 ? 'translateX(300%)'
                 : 'translateX(-120%)',
-            opacity : activeNav === 'home' ? 0:1,
+            opacity: activeNav === 'home' ? 0 : 1,
           }}
         />
-        {['exercises', 'nutrition','meals', 'physiotherapy'].map((tab) => (
+        {['nutrition', 'meals', 'exercises', 'physiotherapy'].map((tab) => (
           <button
             key={tab}
             className={`pill-btn ${activeNav === tab ? 'active' : ''}`}
@@ -755,6 +756,7 @@ export default function App() {
               <div className="empty-state" style={{ textAlign: 'center' , lineHeight:'1.6' , fontWeight: 'bold'}}>
                 <p>{MUSCLES_INFOS[activeMuscle]}</p>
               </div>
+              <PhysioSearch activeMuscle={activeMuscle} />
           </div>
           </div>
         )}
